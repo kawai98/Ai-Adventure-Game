@@ -17,3 +17,20 @@ class CompleteStoryNodeResponse(StoryNodeBase):
 
     class Config:
         from_attributes = True
+
+
+class StoryBase(BaseModel):
+    title: str
+    session_id: Optional[str] = None
+
+class CreateStoryRequest(BaseModel):
+    theme: str
+
+class CompleteStoryResponce(StoryBase):
+    id: int
+    created_at: datetime
+    root_node: CompleteStoryNodeResponse
+    all_nodes: Dict[int, CompleteStoryNodeResponse]
+
+    class Config:
+        from_attributes = True
