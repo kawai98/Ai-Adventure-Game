@@ -12,7 +12,7 @@ SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 Base = declarative_base()
 
-def _get_db_():
+def get_db():
     db = SessionLocal()
     try:
         yield db
