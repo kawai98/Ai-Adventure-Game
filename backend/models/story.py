@@ -1,28 +1,30 @@
-from sqlalchemy import Column, Integer, String, DateTime, Boolean, ForeignKey, JSON
+from datetime import datetime
+from typing import Any, List
+from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, JSON, String
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql import func
-from sqlalchemy.orm import relationship
 
 from db.database import Base
 
 class Story(Base):
-    __table__name = "stories"
+    __tablename__ = "stories"
 
-    id = Column(Integer, primary_key=True, index=True)
-    title = Column(String, index=True)
-    session_id = Column(String, index=True)
-    created_at = Column(DateTime(timezone=True), server_default=func.now())
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    title: Mapped[str] = mapped_column(String, index=True)
+    session_id: Mapped[str] = mapped_column(String, index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
-    nodes = relationship("StoryNode", back_populates="story")
+    nodes: Mapped[List["StoryNode"]] = relationship("StoryNode", back_populates="story")
 
 class StoryNode(Base):
-    __table__name = "stody_nodes"
+    __tablename__ = "story_nodes"
 
-    id = Column(Integer, primary_key=True, index=True)
-    story_id = Column(Integer, ForeignKey("stories.id"), index=True)
-    content = Column(String)
-    is_root = Column(Boolean, default=False)
-    is_ending = Column(Boolean, default=False)
-    is_winning_ending = Column(Boolean, default=False)
-    options = Column(JSON, default=list)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    story_id: Mapped[int] = mapped_column(Integer, ForeignKey("stories.id"), index=True)
+    content: Mapped[str] = mapped_column(String)
+    is_root: Mapped[bool] = mapped_column(Boolean, default=False)
+    is_ending: Mapped[bool] = mapped_column(Boolean, default=False)
+    is_winning_ending: Mapped[bool] = mapped_column(Boolean, default=False)
+    options: Mapped[list[Any]] = mapped_column(JSON, default=list)
 
-    story = relationship("Story", back_populates="nodes")
+    story: Mapped["Story"] = relationship("Story", back_populates="nodes")
