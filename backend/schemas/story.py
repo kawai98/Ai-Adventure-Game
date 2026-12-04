@@ -26,7 +26,7 @@ class StoryBase(BaseModel):
 class CreateStoryRequest(BaseModel):
     theme: str
 
-class CompleteStoryResponce(StoryBase):
+class CompleteStoryResponse(StoryBase):
     id: int
     created_at: datetime
     root_node: CompleteStoryNodeResponse
