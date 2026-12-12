@@ -1,7 +1,9 @@
 # === Секреты и переменные окружения ===
 .env
 .env.*
-!.env.example
+backend/.env
+*.db
+.DS_Store
 
 # === Python / FastAPI ===
 __pycache__/
